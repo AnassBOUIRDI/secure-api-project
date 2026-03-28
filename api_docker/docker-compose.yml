@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  api:
+    image: secure-api:latest
+    ports:
+      - "5000:5000"
+    secrets:
+      - api_key_secret
+    environment:
+      - API_KEY=${API_KEY}
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints:
+          - node.role == manager
+
+secrets:
+  api_key_secret:
+    external: true
+
